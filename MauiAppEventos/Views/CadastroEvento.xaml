@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppEventos.Views.CadastroEvento"
+    Title="Cadastro de Evento">
+
+    <!-- Fundo com gradiente -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1C1B29" Offset="0.0" />
+            <GradientStop Color="#5A2E98" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18" HorizontalOptions="Center">
+
+            <Label 
+                Text="Cadastro de Evento"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#E6E0FF"
+                HorizontalOptions="Center"
+                Margin="0,10,0,25" />
+
+            <Frame 
+                BackgroundColor="#2B2640"
+                CornerRadius="20"
+                Padding="25"
+                HasShadow="True"
+                WidthRequest="380">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Nome do evento:" TextColor="#D9CFFF" />
+                    <Entry 
+                        Text="{Binding Nome, Mode=TwoWay}" 
+                        Placeholder="Digite o nome do evento"
+                        PlaceholderColor="#9C9BB2"
+                        BackgroundColor="#3A3550"
+                        TextColor="White"
+                        HeightRequest="45" />
+
+                    <Label Text="Data de início:" TextColor="#D9CFFF" />
+                    <DatePicker 
+                        Date="{Binding DataInicio, Mode=TwoWay}"
+                        TextColor="White"
+                        BackgroundColor="#3A3550"
+                        HeightRequest="45" />
+
+                    <Label Text="Data de término:" TextColor="#D9CFFF" />
+                    <DatePicker 
+                        Date="{Binding DataFim, Mode=TwoWay}"
+                        TextColor="White"
+                        BackgroundColor="#3A3550"
+                        HeightRequest="45" />
+
+                    <Label Text="Número de participantes:" TextColor="#D9CFFF" />
+                    <Entry 
+                        Text="{Binding NumeroParticipantesText, Mode=TwoWay}" 
+                        Keyboard="Numeric" 
+                        Placeholder="Ex: 50"
+                        PlaceholderColor="#9C9BB2"
+                        BackgroundColor="#3A3550"
+                        TextColor="White"
+                        HeightRequest="45" />
+
+                    <Label Text="Local do evento:" TextColor="#D9CFFF" />
+                    <Entry 
+                        Text="{Binding Local, Mode=TwoWay}" 
+                        Placeholder="Digite o local"
+                        PlaceholderColor="#9C9BB2"
+                        BackgroundColor="#3A3550"
+                        TextColor="White"
+                        HeightRequest="45" />
+
+                    <Label Text="Custo por participante (R$):" TextColor="#D9CFFF" />
+                    <Entry 
+                        Text="{Binding CustoPorParticipanteText, Mode=TwoWay}" 
+                        Keyboard="Numeric"
+                        Placeholder="Ex: 150.00"
+                        PlaceholderColor="#9C9BB2"
+                        BackgroundColor="#3A3550"
+                        TextColor="White"
+                        HeightRequest="45" />
+
+                    <Button 
+                        Text="Cadastrar Evento"
+                        BackgroundColor="#7A42F4"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="17"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Margin="0,25,0,0"
+                        Command="{Binding CadastrarCommand}" />
+
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
